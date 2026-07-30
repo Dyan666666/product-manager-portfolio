@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品经理作品展示</title>
+<style>
+  /* ===== Reset ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ===== Variables ===== */
+  :root {
+    --navy: #0c1222;
+    --navy-light: #1a2332;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-600: #475569;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --accent-1: #6366f1;
+    --accent-2: #8b5cf6;
+    --accent-3: #a78bfa;
+    --accent-warm: #f97316;
+    --gradient-hero: linear-gradient(135deg, #0c1222 0%, #1a2332 50%, #0f172a 100%);
+    --gradient-accent: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --gradient-warm: linear-gradient(135deg, #f59e0b, #f97316);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,.12);
+    --glow: 0 0 30px rgba(99,102,241,.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  }
+
+  /* ===== Base ===== */
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--slate-50);
+    color: var(--slate-800);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--gradient-hero);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(99,102,241,.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(139,92,246,.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-3);
+    background: rgba(99,102,241,.15);
+    border: 1px solid rgba(99,102,241,.25);
+    padding: 4px 16px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--slate-400);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ===== Decorative divider ===== */
+  .divider-wave {
+    height: 40px;
+    background: var(--slate-50);
+    position: relative;
+    margin-top: -2px;
+  }
+  .divider-wave svg {
+    display: block;
+    width: 100%;
+    height: 40px;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Section ===== */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+  .section-header h2 small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--slate-400);
+    margin-left: 8px;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--slate-600);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  /* ===== Project Card (Full) ===== */
+  .project-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+    border: 1px solid rgba(0,0,0,.04);
+    transition: box-shadow .3s;
+  }
+  .project-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .project-card .meta-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--gradient-warm);
+    padding: 2px 12px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .project-card .section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-1);
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-card .section-heading::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--gradient-accent);
+    border-radius: 2px;
+  }
+  .project-card .section-heading:first-of-type {
+    margin-top: 0;
+  }
+
+  .project-card p {
+    font-size: 15px;
+    color: var(--slate-600);
+    margin-bottom: 10px;
+  }
+
+  /* ===== Highlight Box ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, #f0f4ff, #f5f3ff);
+    border: 1px solid rgba(99,102,241,.12);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--slate-700);
+  }
+  .highlight-box strong {
+    color: var(--accent-1);
+  }
+
+  /* ===== Bullet List ===== */
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .bullet-list li {
+    padding: 5px 0 5px 22px;
+    position: relative;
+    font-size: 15px;
+    color: var(--slate-600);
+  }
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    opacity: .6;
+  }
+
+  /* ===== Gallery Grid ===== */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .gallery-grid figure {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--slate-100);
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .gallery-grid figure:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .gallery-grid figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .4s;
+  }
+  .gallery-grid figure:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Image caption overlay */
+  .gallery-grid .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 16px 14px;
+    background: linear-gradient(transparent, rgba(0,0,0,.7));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: .5px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+  }
+  .gallery-grid figure:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Always show caption on mobile */
+  @media (hover: none) {
+    .gallery-grid .caption {
+      opacity: 1;
+      transform: translateY(0);
+      padding: 30px 12px 10px;
+      font-size: 13px;
+    }
+  }
+
+  /* ===== Gallery Screens (开饭 2x2) ===== */
+  .gallery-screens {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .gallery-screens figure {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--slate-100);
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .gallery-screens figure:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .gallery-screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .4s;
+  }
+  .gallery-screens figure:hover img {
+    transform: scale(1.03);
+  }
+  .gallery-screens figcaption {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--slate-600);
+    text-align: center;
+    background: #fff;
+    border-top: 1px solid var(--slate-100);
+  }
+
+  /* ===== Link ===== */
+  .link {
+    color: var(--accent-1);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .link:hover {
+    color: var(--accent-2);
+    text-decoration: underline;
+  }
+
+  /* ===== Italic note ===== */
+  .note-italic {
+    margin-top: 16px;
+    color: var(--slate-400);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    margin-top: 24px;
+    border-top: 1px solid var(--slate-200);
+    color: var(--slate-400);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== Lightbox ===== */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .lightbox-overlay.show { display: flex; }
+  .lightbox-overlay .lb-img-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 92vw;
+    height: 90vh;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    cursor: default;
+  }
+  .lightbox-overlay .lb-img-wrap img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform .2s ease;
+    cursor: zoom-in;
+    transform-origin: center center;
+    pointer-events: auto;
+  }
+  .lightbox-overlay .lb-img-wrap img.zoomed {
+    max-width: none;
+    max-height: none;
+    cursor: grab;
+  }
+  .lightbox-overlay .lb-img-wrap img.zoomed.dragging {
+    cursor: grabbing;
+  }
+  .lightbox-zoom-hint {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.4);
+    font-size: 12px;
+    z-index: 10000;
+    pointer-events: none;
+    letter-spacing: .5px;
+    transition: opacity .3s;
+  }
+  .lightbox-zoom-hint.hidden {
+    opacity: 0;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    transition: background .2s;
+    z-index: 10000;
+    line-height: 1;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,.2); }
+  .lightbox-counter {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.5);
+    font-size: 14px;
+    z-index: 10000;
+    letter-spacing: 1px;
+  }
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    transition: background .2s;
+    z-index: 10000;
+    user-select: none;
+  }
+  .lightbox-nav:hover { background: rgba(255,255,255,.18); }
+  .lightbox-nav.prev { left: 20px; }
+  .lightbox-nav.next { right: 20px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 640px) {
+    .hero { padding: 56px 20px 44px; }
+    .container { padding: 0 16px; }
+    .project-card { padding: 24px 20px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-screens { grid-template-columns: 1fr; }
+    .gallery-grid figure { max-width: 100%; }
+    .lightbox-nav { display: none; }
+    .lightbox-close { top: 16px; right: 16px; width: 36px; height: 36px; font-size: 22px; }
+  }
+
+  /* ===== Scroll-triggered animation (applied via JS) ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== Hero ========== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">PORTFOLIO</div>
+    <h1>邝东尧 <span>产品经理作品展示</span></h1>
+    <p>三个从0到1的产品实践 —— 涵盖AI协同平台、内容安全识别、以及个人Vibe Coding作品</p>
+  </div>
+</header>
+
+<div class="divider-wave">
+  <svg viewBox="0 0 1440 40" preserveAspectRatio="none">
+    <path d="M0,40 C360,0 1080,0 1440,40 L1440,0 L0,0 Z" fill="#f8fafc"/>
+  </svg>
+</div>
+
+<div class="container">
+
+  <!-- ========== 项目一：融媒AIGC ========== -->
+  <section class="section fade-up">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2>融媒AIGC协同生产平台</h2>
+    </div>
+    <p class="section-desc">
+      面向融媒体采编团队打造的一体化智能协同生产平台，融合 AI 大模型智能策划、AIGC 创作能力，实现团队办公协作、内容生产、人员管理、绩效考核全流程数字化、智能化提效。
+    </p>
+
+    <div class="gallery-grid">
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/融媒AIGC协同生产平台/1任务中心-发视频.png" alt="任务中心-发视频" loading="lazy">
+        <div class="caption">任务中心 · 视频发布流程管理</div>
+      </figure>
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/融媒AIGC协同生产平台/2任务中心-作品管理.png" alt="任务中心-作品管理" loading="lazy">
+        <div class="caption">作品管理 · 内容生产与全流程管控</div>
+      </figure>
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/融媒AIGC协同生产平台/3任务中心-文稿管理.png" alt="任务中心-文稿管理" loading="lazy">
+        <div class="caption">文稿管理 · 协同编辑与版本管理</div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== 项目二：秒鉴AI ========== -->
+  <section class="section fade-up">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>秒鉴AI智能识别与审核系统</h2>
+    </div>
+    <p class="section-desc">
+      秒鉴是一款从 0 到 1 自主研发的、基于人工智能与视觉识别的企业级内容安全平台。该系统集成了智能审核、实时监控、海量媒资翻库检索及 API 开放服务，为媒体与政企提供一站式风险防控解决方案。
+    </p>
+    <p style="font-size:15px;color:var(--slate-600);">
+      官网链接：<a href="https://miaojian.itouchtv.cn" class="link" target="_blank">https://miaojian.itouchtv.cn</a>
+    </p>
+
+    <div class="gallery-grid">
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/秒鉴/1审核结果-综合.png" alt="审核结果-综合" loading="lazy">
+        <div class="caption">综合审核结果 · 多维度风险一览</div>
+      </figure>
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/秒鉴/2审核结果-ocr.png" alt="审核结果-ocr" loading="lazy">
+        <div class="caption">OCR 文字审核 · 图文内容智能识别</div>
+      </figure>
+      <figure onclick="openLightbox(this)">
+        <img src="项目截图/秒鉴/3审核结果-视频.png" alt="审核结果-视频" loading="lazy">
+        <div class="caption">视频审核 · 关键帧与场景检测</div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== 项目三：开饭 ========== -->
+  <section class="section fade-up">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2>【开饭】— AI 食谱生成器 <small>个人 vibe coding 作品</small></h2>
+    </div>
+
+    <div class="project-card">
+      <span class="meta-tag">产品介绍</span>
+
+      <div class="gallery-screens">
+        <figure onclick="openLightbox(this)">
+          <img src="项目截图/开饭/1.png" alt="开饭截图1" loading="lazy">
+          <figcaption>首页与底部导航</figcaption>
+        </figure>
+        <figure onclick="openLightbox(this)">
+          <img src="项目截图/开饭/2.png" alt="开饭截图2" loading="lazy">
+          <figcaption>食材选择与AI推荐</figcaption>
+        </figure>
+        <figure onclick="openLightbox(this)">
+          <img src="项目截图/开饭/3.png" alt="开饭截图3" loading="lazy">
+          <figcaption>食谱生成与展示</figcaption>
+        </figure>
+        <figure onclick="openLightbox(this)">
+          <img src="项目截图/开饭/4.png" alt="开饭截图4" loading="lazy">
+          <figcaption>菜品详情与收藏</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-heading">产品定位</div>
+      <p>面向中国家庭的一站式 AI 每日食谱规划工具。区别于传统菜谱 App 的搜索范式（用户先想好吃什么再搜），「开饭」解决更上游的问题——用户不知道想吃什么时，帮 TA 做决策。</p>
+
+      <div class="highlight-box">
+        <strong>目标用户：</strong> 25–50 岁家庭烹饪决策者，尤其是有老人/儿童的多代际家庭。
+      </div>
+
+      <div class="section-heading">背景与机会</div>
+      <p>家庭烹饪存在一个高频决策困境：每天 2 顿饭，每顿 3–4 道菜，一周要决策 40+ 道菜品组合。用户真实痛点不是「不会做」，而是「想不出做什么」——还要兼顾营养均衡、口味不重复、家庭成员差异化需求（老人清淡、孩子不辣、大人重口）。</p>
+      <p>市面已有产品解决的是「会做了搜做法」，而「开饭」切入的是「帮你想好今天吃什么」这个空白场景。</p>
+
+      <div class="section-heading">核心产品逻辑</div>
+
+      <p><strong>1. 以食材为起点的生成式体验</strong></p>
+      <p>从用户已有的食材出发，而非从菜系或菜品出发——贴近「打开冰箱看有什么」的真实场景。12 大品类覆盖中国家庭日常食材，AI 根据历史记录推荐当季高频食材，搭配严格/扩展模式让用户控制 AI 能否补充食材。</p>
+
+      <p><strong>2. 家庭差异化口味体系</strong></p>
+      <p>午餐和晚餐需求本质不同：午餐偏简餐速决，晚餐偏全家正餐。方案是午/晚餐口味独立设置；当家庭口味非清淡且开启儿童适配时，AI 单独生成清淡儿童餐并独立分区展示。</p>
+
+      <p><strong>3. 社交与留存</strong></p>
+      <p>菜品级收藏沉淀「好吃清单」；URL Hash 分享无需登录即开即看（隐私优先 + 零运维成本）；7 天历史自动避免与昨日重复。</p>
+
+      <p><strong>4. 适老化</strong></p>
+      <p>17px 基础字号、44pt 最小触控，暖色调高对比度——家庭场景中中老年是核心用户之一，产品应跨年龄层可用。</p>
+
+      <div class="note-italic">（后续将根据使用情况不断升级优化）</div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  作品展示 · 产品经理面试
+</footer>
+
+<!-- ========== Lightbox ========== -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <span class="lightbox-nav prev" id="lbPrev" onclick="event.stopPropagation();navigateLightbox(-1)">&#8249;</span>
+  <span class="lightbox-nav next" id="lbNext" onclick="event.stopPropagation();navigateLightbox(1)">&#8250;</span>
+  <div class="lb-img-wrap" id="lbImgWrap" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="大图预览">
+  </div>
+  <span class="lightbox-counter" id="lbCounter"></span>
+  <span class="lightbox-zoom-hint" id="lbZoomHint">滚轮缩放 · 拖拽平移 · 点击切换</span>
+</div>
+
+<script>
+// ===== Lightbox with gallery navigation, zoom & pan =====
+let lightboxImages = [];
+let lightboxIndex = 0;
+let lbZoom = 1;
+let lbPanX = 0, lbPanY = 0;
+let lbDragging = false, lbDragStartX, lbDragStartY, lbDragPanX, lbDragPanY;
+
+function openLightbox(el) {
+  const overlay = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+
+  // Collect all images in the same gallery (parent section)
+  const section = el.closest('section');
+  if (section) {
+    const figures = section.querySelectorAll('figure');
+    lightboxImages = Array.from(figures).map(f => {
+      const i = f.querySelector('img');
+      return i ? i.src : '';
+    }).filter(Boolean);
+    lightboxIndex = lightboxImages.indexOf(img.src);
+    if (lightboxIndex === -1) lightboxIndex = 0;
+  } else {
+    lightboxImages = [el.querySelector('img').src];
+    lightboxIndex = 0;
+  }
+
+  img.src = el.querySelector('img').src;
+  resetZoom();
+  updateCounter();
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  updateNav();
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  document.body.style.overflow = '';
+  resetZoom();
+}
+
+function navigateLightbox(dir) {
+  const img = document.getElementById('lightbox-img');
+  lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+  img.src = lightboxImages[lightboxIndex];
+  resetZoom();
+  updateCounter();
+  updateNav();
+}
+
+function updateCounter() {
+  const c = document.getElementById('lbCounter');
+  if (lightboxImages.length > 1) {
+    c.textContent = lightboxIndex + 1 + ' / ' + lightboxImages.length;
+  } else {
+    c.textContent = '';
+  }
+}
+
+function updateNav() {
+  document.getElementById('lbPrev').style.display = lightboxImages.length > 1 ? 'flex' : 'none';
+  document.getElementById('lbNext').style.display = lightboxImages.length > 1 ? 'flex' : 'none';
+}
+
+// ===== Zoom & Pan =====
+function resetZoom() {
+  lbZoom = 1;
+  lbPanX = 0;
+  lbPanY = 0;
+  applyTransform();
+  document.getElementById('lbZoomHint').classList.remove('hidden');
+  document.getElementById('lightbox-img').classList.remove('zoomed');
+}
+
+function applyTransform() {
+  const img = document.getElementById('lightbox-img');
+  if (lbZoom === 1) {
+    img.style.transform = '';
+  } else {
+    img.style.transform = 'translate(' + lbPanX + 'px, ' + lbPanY + 'px) scale(' + lbZoom + ')';
+  }
+}
+
+// Click on image to toggle zoom to 2x
+document.getElementById('lightbox-img').addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (lbZoom === 1) {
+    lbZoom = 2;
+    lbPanX = 0;
+    lbPanY = 0;
+    this.classList.add('zoomed');
+    document.getElementById('lbZoomHint').classList.add('hidden');
+  } else {
+    resetZoom();
+  }
+  applyTransform();
+});
+
+// Mouse wheel zoom
+document.getElementById('lbImgWrap').addEventListener('wheel', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const img = document.getElementById('lightbox-img');
+  const rect = this.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  const newZoom = Math.min(10, Math.max(1, lbZoom * delta));
+
+  if (newZoom > 1) {
+    img.classList.add('zoomed');
+    document.getElementById('lbZoomHint').classList.add('hidden');
+    // Zoom toward mouse position
+    const ratio = newZoom / lbZoom;
+    lbPanX = mx - ratio * (mx - lbPanX);
+    lbPanY = my - ratio * (my - lbPanY);
+    lbZoom = newZoom;
+  } else {
+    resetZoom();
+  }
+  applyTransform();
+}, { passive: false });
+
+// Pan with mouse drag
+document.getElementById('lightbox-img').addEventListener('mousedown', function(e) {
+  if (lbZoom === 1) return;
+  e.preventDefault();
+  lbDragging = true;
+  lbDragStartX = e.clientX;
+  lbDragStartY = e.clientY;
+  lbDragPanX = lbPanX;
+  lbDragPanY = lbPanY;
+  this.classList.add('dragging');
+});
+
+document.addEventListener('mousemove', function(e) {
+  if (!lbDragging) return;
+  lbPanX = lbDragPanX + (e.clientX - lbDragStartX);
+  lbPanY = lbDragPanY + (e.clientY - lbDragStartY);
+  applyTransform();
+});
+
+document.addEventListener('mouseup', function() {
+  if (lbDragging) {
+    lbDragging = false;
+    document.getElementById('lightbox-img').classList.remove('dragging');
+  }
+});
+
+// Keyboard navigation & zoom reset
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('show')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+  if (e.key === 'r' || e.key === 'R') resetZoom();
+});
+
+// ===== Scroll animation =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
